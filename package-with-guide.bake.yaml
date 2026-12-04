@@ -16,6 +16,14 @@ conformance-resources:
   - move: /package/
   - target: output
 
+# NamingSystems: not part of the Conformance category, so moved on their own
+naming-systems:
+  - source: input
+  - category: Resource
+  - filter: NamingSystem.exists()
+  - move: /package/
+  - target: output
+
 # Examples
 examples:
   - source: input

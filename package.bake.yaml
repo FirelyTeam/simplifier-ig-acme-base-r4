@@ -11,6 +11,13 @@ move-conformance-resources:
   - move: /package/
   - target: output
 
+move-naming-systems:
+  - source: input
+  - category: Resource
+  - filter: NamingSystem.exists()
+  - move: /package/
+  - target: output
+
 move-examples:
   - source: input
   - category: Instance

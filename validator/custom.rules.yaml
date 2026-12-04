@@ -151,7 +151,7 @@
   category: Resource
   status: "Checking if all resources have 'ACME' as publisher"
   filter: (StructureDefinition or ValueSet or CodeSystem or CapabilityStatement or SearchParameter or NamingSystem or ConceptMap).exists()
-  predicate: publisher = 'ACME'
+  predicate: publisher.exists() and publisher = 'ACME'
  
 - name: abstract-false
   error: https://fake-acme.org/fhir/qa/errors|abstract-false
