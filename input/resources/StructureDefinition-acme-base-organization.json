@@ -1,0 +1,61 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "acme-base-organization",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-organization",
+  "version": "5.0.0",
+  "name": "ACMEBaseOrganization",
+  "title": "ACME Base Organization",
+  "status": "active",
+  "date": "2026-12-04",
+  "publisher": "ACME",
+  "description": "Base profile for an organization in ACME systems: every organization has a name and an ACME organization identifier.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Organization",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Organization",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Organization.identifier",
+        "path": "Organization.identifier",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "Organization.identifier:acmeIdentifier",
+        "path": "Organization.identifier",
+        "sliceName": "acmeIdentifier",
+        "short": "ACME organization identifier",
+        "definition": "The identifier ACME assigns to every organization.",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Organization.identifier:acmeIdentifier.system",
+        "path": "Organization.identifier.system",
+        "min": 1,
+        "fixedUri": "https://fake-acme.org/fhir/NamingSystem/Organization-Identifier"
+      },
+      {
+        "id": "Organization.identifier:acmeIdentifier.value",
+        "path": "Organization.identifier.value",
+        "min": 1
+      },
+      {
+        "id": "Organization.name",
+        "path": "Organization.name",
+        "min": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "resourceType": "NamingSystem",
+  "id": "acme-patient-identifier",
+  "name": "ACMEPatientIdentifier",
+  "status": "active",
+  "kind": "identifier",
+  "date": "2026-12-04",
+  "publisher": "ACME",
+  "responsible": "ACME",
+  "description": "The identifier system ACME uses for patients.",
+  "uniqueId": [
+    {
+      "type": "uri",
+      "value": "https://fake-acme.org/fhir/NamingSystem/Patient-Identifier",
+      "preferred": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+title: ACME Base Profiles R4
+description: 
+version: 5.0.0
+style-root: project
+style-name: custom
+numbered-headings: false
+# --------------------------------------- #
+# Start of non-standard Simplifier fields #
+# --------------------------------------- #
+id: acme.base.r4
+status: active # draft | active | retired | unknown
+fhirVersion: 4.0.1
+canonical: https://fake-acme.org/fhir
+url-key: acme-base-r4

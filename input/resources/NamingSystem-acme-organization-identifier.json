@@ -1,0 +1,18 @@
+{
+  "resourceType": "NamingSystem",
+  "id": "acme-organization-identifier",
+  "name": "ACMEOrganizationIdentifier",
+  "status": "active",
+  "kind": "identifier",
+  "date": "2026-12-04",
+  "publisher": "ACME",
+  "responsible": "ACME",
+  "description": "The identifier system ACME uses for organizations.",
+  "uniqueId": [
+    {
+      "type": "uri",
+      "value": "https://fake-acme.org/fhir/NamingSystem/Organization-Identifier",
+      "preferred": true
+    }
+  ]
+}

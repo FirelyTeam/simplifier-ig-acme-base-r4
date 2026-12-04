@@ -1,0 +1,33 @@
+{
+  "resourceType": "Organization",
+  "id": "acme-organization-general-hospital",
+  "meta": {
+    "profile": [
+      "https://fake-acme.org/fhir/StructureDefinition/ACME-base-organization"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://fake-acme.org/fhir/NamingSystem/Organization-Identifier",
+      "value": "ORG-0001"
+    }
+  ],
+  "active": true,
+  "name": "ACME General Hospital",
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "555-555-0100",
+      "use": "work"
+    }
+  ],
+  "address": [
+    {
+      "line": [
+        "1 ACME Plaza"
+      ],
+      "city": "Springfield",
+      "postalCode": "12345"
+    }
+  ]
+}

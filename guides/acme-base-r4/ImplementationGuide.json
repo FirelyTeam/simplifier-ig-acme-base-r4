@@ -1,0 +1,204 @@
+{
+  "resourceType": "ImplementationGuide",
+  "id": "acme.base.r4",
+  "url": "https://fake-acme.org/fhir/ImplementationGuide/acme.base.r4",
+  "version": "5.0.0",
+  "name": "ACMEBaseProfilesR4",
+  "title": "ACME Base Profiles R4",
+  "status": "active",
+  "publisher": "ACME",
+  "description": "ACME Base Profiles R4: the profiles that all ACME projects and products build upon.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+          "code": "001"
+        }
+      ]
+    }
+  ],
+  "packageId": "acme.base.r4",
+  "fhirVersion": [
+    "4.0.1"
+  ],
+  "definition": {
+    "resource": [
+      {
+        "reference": {
+          "reference": "NamingSystem/acme-organization-identifier"
+        },
+        "name": "ACMEOrganizationIdentifier",
+        "description": "The identifier system ACME uses for organizations.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "NamingSystem/acme-patient-identifier"
+        },
+        "name": "ACMEPatientIdentifier",
+        "description": "The identifier system ACME uses for patients.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "NamingSystem/acme-practitioner-identifier"
+        },
+        "name": "ACMEPractitionerIdentifier",
+        "description": "The identifier system ACME uses for practitioners.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/acme-base-observation-lab"
+        },
+        "name": "ACME Base Laboratory Observation",
+        "description": "Base profile for a laboratory result in ACME systems: a laboratory Observation about an ACME patient.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/acme-base-organization"
+        },
+        "name": "ACME Base Organization",
+        "description": "Base profile for an organization in ACME systems: every organization has a name and an ACME organization identifier.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/acme-base-patient"
+        },
+        "name": "ACME Base Patient",
+        "description": "Base profile for a patient in ACME systems: every patient has an ACME patient identifier.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/acme-base-practitioner"
+        },
+        "name": "ACME Base Practitioner",
+        "description": "Base profile for a practitioner in ACME systems: every practitioner has an ACME practitioner identifier.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Observation/acme-observation-lab-glucose"
+        },
+        "name": "Acme Observation Lab Glucose",
+        "description": "Observation for Amy Baba",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-observation-lab"
+      },
+      {
+        "reference": {
+          "reference": "Organization/acme-organization-general-hospital"
+        },
+        "name": "ACME General Hospital",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-organization"
+      },
+      {
+        "reference": {
+          "reference": "Patient/acme-patient-amy-baba"
+        },
+        "name": "Amy K. Baba",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-patient"
+      },
+      {
+        "reference": {
+          "reference": "Practitioner/acme-practitioner-lena-brooks"
+        },
+        "name": "Lena Brooks",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-practitioner"
+      }
+    ],
+    "page": {
+      "nameUrl": "Home",
+      "title": "Home",
+      "generation": "generated",
+      "page": [
+        {
+          "nameUrl": "Home/artifacts",
+          "title": "Artifacts",
+          "generation": "generated",
+          "page": [
+            {
+              "nameUrl": "Home/artifacts/namingsystem",
+              "title": "NamingSystem",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/namingsystem/acme-organization-identifier.page.md",
+                  "title": "acme-organization-identifier",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/namingsystem/acme-patient-identifier.page.md",
+                  "title": "acme-patient-identifier",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/namingsystem/acme-practitioner-identifier.page.md",
+                  "title": "acme-practitioner-identifier",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "Home/artifacts/structuredefinition",
+              "title": "StructureDefinition",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/structuredefinition/acme-base-observation-lab.page.md",
+                  "title": "acme-base-observation-lab",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/structuredefinition/acme-base-organization.page.md",
+                  "title": "acme-base-organization",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/structuredefinition/acme-base-patient.page.md",
+                  "title": "acme-base-patient",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/structuredefinition/acme-base-practitioner.page.md",
+                  "title": "acme-base-practitioner",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "Home/artifacts/examples",
+              "title": "Examples",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/examples/acme-observation-lab-glucose.page.md",
+                  "title": "acme-observation-lab-glucose",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/acme-organization-general-hospital.page.md",
+                  "title": "acme-organization-general-hospital",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/acme-patient-amy-baba.page.md",
+                  "title": "acme-patient-amy-baba",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/acme-practitioner-lena-brooks.page.md",
+                  "title": "acme-practitioner-lena-brooks",
+                  "generation": "markdown"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
