@@ -3,6 +3,7 @@
   "version": "5.0.0",
   "description": "ACME Base Profiles R4: the profiles that all ACME projects and products build upon.",
   "author": "ACME",
+  "canonical": "https://fake-acme.org/fhir",
   "fhirVersions": [
     "4.0.1"
   ],
