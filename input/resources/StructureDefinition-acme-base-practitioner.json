@@ -1,0 +1,69 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "acme-base-practitioner",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-practitioner",
+  "version": "5.0.0",
+  "name": "ACMEBasePractitioner",
+  "title": "ACME Base Practitioner",
+  "status": "active",
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "description": "Base profile for a practitioner in ACME systems: every practitioner has an ACME practitioner identifier.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Practitioner",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Practitioner",
+  "derivation": "constraint",
+  "mapping": [
+    {
+      "identity": "acme-lm-practitioner",
+      "uri": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-practitioner",
+      "name": "ACME Practitioner logical model"
+    }
+  ],
+  "differential": {
+    "element": [
+      {
+        "id": "Practitioner.identifier",
+        "path": "Practitioner.identifier",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "Practitioner.identifier:acmeIdentifier",
+        "path": "Practitioner.identifier",
+        "sliceName": "acmeIdentifier",
+        "short": "ACME practitioner identifier",
+        "definition": "The identifier ACME assigns to every practitioner.",
+        "min": 1,
+        "max": "1",
+        "mapping": [
+          {
+            "identity": "acme-lm-practitioner",
+            "map": "ACMEPractitioner.practitionerNumber"
+          }
+        ]
+      },
+      {
+        "id": "Practitioner.identifier:acmeIdentifier.system",
+        "path": "Practitioner.identifier.system",
+        "min": 1,
+        "fixedUri": "https://fake-acme.org/fhir/NamingSystem/Practitioner-Identifier"
+      },
+      {
+        "id": "Practitioner.identifier:acmeIdentifier.value",
+        "path": "Practitioner.identifier.value",
+        "min": 1
+      }
+    ]
+  }
+}

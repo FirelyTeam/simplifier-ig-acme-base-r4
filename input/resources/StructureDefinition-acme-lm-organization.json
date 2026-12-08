@@ -1,0 +1,57 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "acme-lm-organization",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-organization",
+  "version": "5.0.0",
+  "status": "active",
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMEOrganization",
+  "title": "ACME Organization logical model",
+  "description": "The information ACME needs to record about an organization.",
+  "purpose": "ACME systems must identify every organization the same way and show its name.",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://fake-acme.org/fhir/StructureDefinition/ACMEOrganization",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "ACMEOrganization",
+        "path": "ACMEOrganization",
+        "short": "ACME Organization",
+        "definition": "The information ACME needs to record about an organization."
+      },
+      {
+        "id": "ACMEOrganization.organizationNumber",
+        "path": "ACMEOrganization.organizationNumber",
+        "short": "ACME organization number",
+        "definition": "The number ACME assigns to every organization.",
+        "requirements": "Every organization must be identifiable across all ACME systems by one number.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Identifier"
+          }
+        ]
+      },
+      {
+        "id": "ACMEOrganization.name",
+        "path": "ACMEOrganization.name",
+        "short": "Organization name",
+        "definition": "The name the organization is known by.",
+        "requirements": "Users must see which organization they are dealing with, not only its number.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

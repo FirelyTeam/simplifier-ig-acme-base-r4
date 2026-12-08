@@ -1,0 +1,12 @@
+- name: Index
+  filename: index.page.md
+- name: acme-cm-lab-result
+  filename: acme-cm-lab-result.page.md
+- name: acme-cm-lab-test-codes-loinc
+  filename: acme-cm-lab-test-codes-loinc.page.md
+- name: acme-cm-organization
+  filename: acme-cm-organization.page.md
+- name: acme-cm-patient
+  filename: acme-cm-patient.page.md
+- name: acme-cm-practitioner
+  filename: acme-cm-practitioner.page.md

@@ -1,0 +1,10 @@
+- name: Index
+  filename: index.page.md
+- name: acme-base-observation-lab
+  filename: acme-base-observation-lab.page.md
+- name: acme-base-organization
+  filename: acme-base-organization.page.md
+- name: acme-base-patient
+  filename: acme-base-patient.page.md
+- name: acme-base-practitioner
+  filename: acme-base-practitioner.page.md

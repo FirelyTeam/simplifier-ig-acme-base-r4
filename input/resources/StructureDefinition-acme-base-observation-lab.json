@@ -1,0 +1,130 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "acme-base-observation-lab",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-observation-lab",
+  "version": "5.0.0",
+  "name": "ACMEBaseObservationLab",
+  "title": "ACME Base Laboratory Observation",
+  "status": "active",
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "description": "Base profile for a laboratory result in ACME systems: a laboratory Observation about an ACME patient.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
+  "derivation": "constraint",
+  "mapping": [
+    {
+      "identity": "acme-lm-lab-result",
+      "uri": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-lab-result",
+      "name": "ACME Laboratory Result logical model"
+    }
+  ],
+  "differential": {
+    "element": [
+      {
+        "id": "Observation.category",
+        "path": "Observation.category",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "Observation.category:laboratory",
+        "path": "Observation.category",
+        "sliceName": "laboratory",
+        "short": "Laboratory category",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+              "code": "laboratory"
+            }
+          ]
+        },
+        "mapping": [
+          {
+            "identity": "acme-lm-lab-result",
+            "map": "ACMELabResult.laboratoryCategory"
+          }
+        ]
+      },
+      {
+        "id": "Observation.code",
+        "path": "Observation.code",
+        "short": "Laboratory test, coded in LOINC",
+        "definition": "The laboratory test. Include the LOINC code; the ACME test code may be sent as an extra coding.",
+        "binding": {
+          "strength": "extensible",
+          "valueSet": "https://fake-acme.org/fhir/ValueSet/ACME-lab-tests-loinc"
+        },
+        "mapping": [
+          {
+            "identity": "acme-lm-lab-result",
+            "map": "ACMELabResult.testCode"
+          }
+        ]
+      },
+      {
+        "id": "Observation.subject",
+        "path": "Observation.subject",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ACME-base-patient"
+            ]
+          }
+        ],
+        "min": 1,
+        "mapping": [
+          {
+            "identity": "acme-lm-lab-result",
+            "map": "ACMELabResult.patient"
+          }
+        ]
+      },
+      {
+        "id": "Observation.effective[x]",
+        "path": "Observation.effective[x]",
+        "min": 1,
+        "mapping": [
+          {
+            "identity": "acme-lm-lab-result",
+            "map": "ACMELabResult.resultDateTime"
+          }
+        ]
+      },
+      {
+        "id": "Observation.performer",
+        "path": "Observation.performer",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fake-acme.org/fhir/StructureDefinition/ACME-base-practitioner",
+              "https://fake-acme.org/fhir/StructureDefinition/ACME-base-organization"
+            ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "acme-lm-lab-result",
+            "map": "ACMELabResult.performer"
+          }
+        ]
+      }
+    ]
+  }
+}

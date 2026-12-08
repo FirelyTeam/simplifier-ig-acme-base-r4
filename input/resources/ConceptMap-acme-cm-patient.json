@@ -1,0 +1,62 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "acme-cm-patient",
+  "url": "https://fake-acme.org/fhir/ConceptMap/ACME-cm-patient",
+  "version": "5.0.0",
+  "status": "active",
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMECmPatient",
+  "title": "ACME Patient logical model to ACME Base Patient",
+  "description": "Maps the ACME Patient logical model to the ACME Base Patient profile.",
+  "sourceUri": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-patient",
+  "targetUri": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-patient",
+  "group": [
+    {
+      "source": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-patient",
+      "target": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-patient",
+      "element": [
+        {
+          "code": "ACMEPatient.patientNumber",
+          "display": "ACME patient number",
+          "target": [
+            {
+              "code": "Patient.identifier:acmeIdentifier",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "ACMEPatient.dateOfDeath",
+          "display": "Date and time of death",
+          "target": [
+            {
+              "code": "Patient.deceased[x]",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "ACMEPatient.generalPractitioner",
+          "display": "General practitioner",
+          "target": [
+            {
+              "code": "Patient.generalPractitioner",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "ACMEPatient.managingOrganization",
+          "display": "Managing organization",
+          "target": [
+            {
+              "code": "Patient.managingOrganization",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

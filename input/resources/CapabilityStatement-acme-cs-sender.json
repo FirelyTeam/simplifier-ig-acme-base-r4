@@ -1,0 +1,134 @@
+{
+  "resourceType": "CapabilityStatement",
+  "id": "acme-cs-sender",
+  "url": "https://fake-acme.org/fhir/CapabilityStatement/ACME-cs-sender",
+  "version": "5.0.0",
+  "name": "ACMESender",
+  "title": "ACME Sender",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "description": "Expected capabilities of a system that sends ACME patients, practitioners, organizations and laboratory results to an ACME receiver.",
+  "kind": "requirements",
+  "fhirVersion": "4.0.1",
+  "format": [
+    "json",
+    "xml"
+  ],
+  "rest": [
+    {
+      "mode": "client",
+      "documentation": "The sender creates resources on the receiver and updates them when they change. Every resource it sends SHALL conform to the ACME base profile for its type.",
+      "security": {
+        "description": "Connections SHALL use TLS 1.2 or higher and SHALL be authenticated. See the Security page of the ACME Base Profiles guide."
+      },
+      "resource": [
+        {
+          "type": "Patient",
+          "supportedProfile": [
+            "https://fake-acme.org/fhir/StructureDefinition/ACME-base-patient"
+          ],
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "create"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "code": "update"
+            }
+          ]
+        },
+        {
+          "type": "Practitioner",
+          "supportedProfile": [
+            "https://fake-acme.org/fhir/StructureDefinition/ACME-base-practitioner"
+          ],
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "create"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "code": "update"
+            }
+          ]
+        },
+        {
+          "type": "Organization",
+          "supportedProfile": [
+            "https://fake-acme.org/fhir/StructureDefinition/ACME-base-organization"
+          ],
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "create"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "code": "update"
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "supportedProfile": [
+            "https://fake-acme.org/fhir/StructureDefinition/ACME-base-observation-lab"
+          ],
+          "interaction": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHALL"
+                }
+              ],
+              "code": "create"
+            },
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation",
+                  "valueCode": "SHOULD"
+                }
+              ],
+              "code": "update"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

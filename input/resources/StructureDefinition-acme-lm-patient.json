@@ -1,0 +1,85 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "acme-lm-patient",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-patient",
+  "version": "5.0.0",
+  "status": "active",
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMEPatient",
+  "title": "ACME Patient logical model",
+  "description": "The information ACME needs to record about a patient.",
+  "purpose": "ACME systems must identify every patient the same way, know who their GP is and which organization manages their care. Photos of patients are not exchanged, to protect their privacy.",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://fake-acme.org/fhir/StructureDefinition/ACMEPatient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "ACMEPatient",
+        "path": "ACMEPatient",
+        "short": "ACME Patient",
+        "definition": "The information ACME needs to record about a patient."
+      },
+      {
+        "id": "ACMEPatient.patientNumber",
+        "path": "ACMEPatient.patientNumber",
+        "short": "ACME patient number",
+        "definition": "The number ACME assigns to every patient.",
+        "requirements": "Every patient must be identifiable across all ACME systems by one number.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Identifier"
+          }
+        ]
+      },
+      {
+        "id": "ACMEPatient.dateOfDeath",
+        "path": "ACMEPatient.dateOfDeath",
+        "short": "Date and time of death",
+        "definition": "When the patient died, if they have died.",
+        "requirements": "ACME records when a patient died, not only that they have died, for its mortality reporting.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "ACMEPatient.generalPractitioner",
+        "path": "ACMEPatient.generalPractitioner",
+        "short": "General practitioner",
+        "definition": "The patient's GP: a practitioner or a practice.",
+        "requirements": "Results and letters must reach the patient's GP.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "ACMEPatient.managingOrganization",
+        "path": "ACMEPatient.managingOrganization",
+        "short": "Managing organization",
+        "definition": "The ACME organization that manages the patient's care.",
+        "requirements": "Each patient record is owned by one ACME organization.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  }
+}

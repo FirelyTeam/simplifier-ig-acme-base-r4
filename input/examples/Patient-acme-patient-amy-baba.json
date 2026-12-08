@@ -1,0 +1,58 @@
+{
+  "resourceType": "Patient",
+  "id": "acme-patient-amy-baba",
+  "meta": {
+    "profile": [
+      "https://fake-acme.org/fhir/StructureDefinition/ACME-base-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "use": "usual",
+      "system": "https://fake-acme.org/fhir/NamingSystem/Patient-Identifier",
+      "value": "1032702"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "family": "Baba",
+      "given": [
+        "Amy",
+        "K."
+      ]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "555-555-5555",
+      "use": "home"
+    },
+    {
+      "system": "email",
+      "value": "amy.baba@example.com"
+    }
+  ],
+  "gender": "female",
+  "birthDate": "2010-02-20",
+  "address": [
+    {
+      "line": [
+        "49 Meadow St"
+      ],
+      "city": "Springfield",
+      "postalCode": "12345"
+    }
+  ],
+  "generalPractitioner": [
+    {
+      "reference": "Practitioner/acme-practitioner-lena-brooks",
+      "display": "Dr. Lena Brooks"
+    }
+  ],
+  "managingOrganization": {
+    "reference": "Organization/acme-organization-general-hospital",
+    "display": "ACME General Hospital"
+  }
+}

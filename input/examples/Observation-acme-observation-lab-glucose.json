@@ -1,0 +1,53 @@
+{
+  "resourceType": "Observation",
+  "id": "acme-observation-lab-glucose",
+  "meta": {
+    "profile": [
+      "https://fake-acme.org/fhir/StructureDefinition/ACME-base-observation-lab"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "2339-0",
+        "display": "Glucose [Mass/volume] in Blood"
+      },
+      {
+        "system": "https://fake-acme.org/fhir/CodeSystem/ACME-lab-test-codes",
+        "code": "GLU",
+        "display": "Glucose, blood"
+      }
+    ],
+    "text": "Glucose, blood"
+  },
+  "subject": {
+    "reference": "Patient/acme-patient-amy-baba",
+    "display": "Amy Baba"
+  },
+  "effectiveDateTime": "2026-11-20T08:30:00+01:00",
+  "performer": [
+    {
+      "reference": "Organization/acme-organization-general-hospital",
+      "display": "ACME General Hospital"
+    }
+  ],
+  "valueQuantity": {
+    "value": 95,
+    "unit": "mg/dL",
+    "system": "http://unitsofmeasure.org",
+    "code": "mg/dL"
+  }
+}

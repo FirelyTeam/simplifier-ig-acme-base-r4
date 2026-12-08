@@ -1,0 +1,14 @@
+- name: Index
+  filename: index.page.md
+- name: acme-observation-lab-creatinine
+  filename: acme-observation-lab-creatinine.page.md
+- name: acme-observation-lab-glucose
+  filename: acme-observation-lab-glucose.page.md
+- name: acme-observation-lab-hba1c
+  filename: acme-observation-lab-hba1c.page.md
+- name: acme-organization-general-hospital
+  filename: acme-organization-general-hospital.page.md
+- name: acme-patient-amy-baba
+  filename: acme-patient-amy-baba.page.md
+- name: acme-practitioner-lena-brooks
+  filename: acme-practitioner-lena-brooks.page.md

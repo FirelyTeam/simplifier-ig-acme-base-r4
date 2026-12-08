@@ -1,0 +1,35 @@
+{
+  "resourceType": "Practitioner",
+  "id": "acme-practitioner-lena-brooks",
+  "meta": {
+    "profile": [
+      "https://fake-acme.org/fhir/StructureDefinition/ACME-base-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://fake-acme.org/fhir/NamingSystem/Practitioner-Identifier",
+      "value": "PR-20417"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "family": "Brooks",
+      "given": [
+        "Lena"
+      ],
+      "prefix": [
+        "Dr."
+      ]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "email",
+      "value": "lena.brooks@example.com",
+      "use": "work"
+    }
+  ],
+  "gender": "female"
+}

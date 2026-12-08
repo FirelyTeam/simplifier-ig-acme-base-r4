@@ -1,0 +1,6 @@
+title: ACME Base Profiles R4 Implementation Guide
+description: The Implementation Guide for the ACME Base Profiles in FHIR R4
+version: 5.0.0
+style-root: project
+style-name: custom
+numbered-headings: true

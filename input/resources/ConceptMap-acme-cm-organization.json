@@ -1,0 +1,42 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "acme-cm-organization",
+  "url": "https://fake-acme.org/fhir/ConceptMap/ACME-cm-organization",
+  "version": "5.0.0",
+  "status": "active",
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMECmOrganization",
+  "title": "ACME Organization logical model to ACME Base Organization",
+  "description": "Maps the ACME Organization logical model to the ACME Base Organization profile.",
+  "sourceUri": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-organization",
+  "targetUri": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-organization",
+  "group": [
+    {
+      "source": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-organization",
+      "target": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-organization",
+      "element": [
+        {
+          "code": "ACMEOrganization.organizationNumber",
+          "display": "ACME organization number",
+          "target": [
+            {
+              "code": "Organization.identifier:acmeIdentifier",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "ACMEOrganization.name",
+          "display": "Organization name",
+          "target": [
+            {
+              "code": "Organization.name",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

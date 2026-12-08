@@ -1,0 +1,78 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "acme-cm-lab-test-codes-loinc",
+  "url": "https://fake-acme.org/fhir/ConceptMap/ACME-cm-lab-test-codes-loinc",
+  "version": "5.0.0",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMECmLabTestCodesLOINC",
+  "title": "ACME Lab Test Codes to LOINC",
+  "description": "Maps each ACME laboratory test code to its LOINC code.",
+  "sourceCanonical": "https://fake-acme.org/fhir/ValueSet/ACME-lab-test-codes",
+  "targetCanonical": "https://fake-acme.org/fhir/ValueSet/ACME-lab-tests-loinc",
+  "group": [
+    {
+      "source": "https://fake-acme.org/fhir/CodeSystem/ACME-lab-test-codes",
+      "target": "http://loinc.org",
+      "element": [
+        {
+          "code": "GLU",
+          "display": "Glucose, blood",
+          "target": [
+            {
+              "code": "2339-0",
+              "display": "Glucose [Mass/volume] in Blood",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "HBA1C",
+          "display": "HbA1c",
+          "target": [
+            {
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CREA",
+          "display": "Creatinine, serum",
+          "target": [
+            {
+              "code": "2160-0",
+              "display": "Creatinine [Mass/volume] in Serum or Plasma",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "K",
+          "display": "Potassium, serum",
+          "target": [
+            {
+              "code": "2823-3",
+              "display": "Potassium [Moles/volume] in Serum or Plasma",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "NA",
+          "display": "Sodium, serum",
+          "target": [
+            {
+              "code": "2951-2",
+              "display": "Sodium [Moles/volume] in Serum or Plasma",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
