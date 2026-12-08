@@ -5,7 +5,7 @@ expand: yes
 project-url-key: acmebaseprofilesr4
 
 # Guide details
-guide-url-key: acme-base-r4
+guide-url-key: acmebaseprofiles-r4
 guide-status: active
 publisher-name: ACME
 publisher-url: https://fake-acme.org
