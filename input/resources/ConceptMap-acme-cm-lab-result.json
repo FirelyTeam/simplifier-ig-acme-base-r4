@@ -1,0 +1,72 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "acme-cm-lab-result",
+  "url": "https://fake-acme.org/fhir/ConceptMap/ACME-cm-lab-result",
+  "version": "5.0.0",
+  "status": "active",
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMECmLabResult",
+  "title": "ACME Laboratory Result logical model to ACME Base Laboratory Observation",
+  "description": "Maps the ACME Laboratory Result logical model to the ACME Base Laboratory Observation profile.",
+  "sourceUri": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-lab-result",
+  "targetUri": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-observation-lab",
+  "group": [
+    {
+      "source": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-lab-result",
+      "target": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-observation-lab",
+      "element": [
+        {
+          "code": "ACMELabResult.laboratoryCategory",
+          "display": "Laboratory category",
+          "target": [
+            {
+              "code": "Observation.category:laboratory",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "ACMELabResult.testCode",
+          "display": "Test code",
+          "target": [
+            {
+              "code": "Observation.code",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "ACMELabResult.patient",
+          "display": "Patient",
+          "target": [
+            {
+              "code": "Observation.subject",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "ACMELabResult.resultDateTime",
+          "display": "Result date and time",
+          "target": [
+            {
+              "code": "Observation.effective[x]",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "ACMELabResult.performer",
+          "display": "Performer",
+          "target": [
+            {
+              "code": "Observation.performer",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,10 @@
 - name: Index
   filename: index.page.md
+- name: Guidance
+  filename: guidance
 - name: Artifacts
   filename: artifacts
+- name: Downloads
+  filename: downloads.page.md
+- name: Change log
+  filename: change-log.page.md

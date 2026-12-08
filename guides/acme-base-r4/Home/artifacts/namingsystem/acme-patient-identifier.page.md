@@ -1,13 +1,21 @@
 ---
 topic: namingsystem-acme-patient-identifier
-canonical: 
-expand: 2
+subject: NamingSystem/acme-patient-identifier
+expand: yes
 ---
 
 ## {{page-title}}
 
-  {{page:Resource-Meta-Table}}
-  
-  {{page:FQL-get-resource-description}}
+<fql>
+	from NamingSystem
+	where id = 'acme-patient-identifier'
+	select Name: name, Status: status, Kind: kind, Description: description
+</fql>
 
-  {{page:resource-view-render}}
+<fql>
+	from NamingSystem
+	where id = 'acme-patient-identifier'
+	select join uniqueId { Type: type, Identifier: value, Preferred: preferred }
+</fql>
+
+{{page:Resource-View-Example}}

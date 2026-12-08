@@ -15,6 +15,13 @@
   "type": "Observation",
   "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Observation",
   "derivation": "constraint",
+  "mapping": [
+    {
+      "identity": "acme-lm-lab-result",
+      "uri": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-lab-result",
+      "name": "ACME Laboratory Result logical model"
+    }
+  ],
   "differential": {
     "element": [
       {
@@ -45,7 +52,29 @@
               "code": "laboratory"
             }
           ]
-        }
+        },
+        "mapping": [
+          {
+            "identity": "acme-lm-lab-result",
+            "map": "ACMELabResult.laboratoryCategory"
+          }
+        ]
+      },
+      {
+        "id": "Observation.code",
+        "path": "Observation.code",
+        "short": "Laboratory test, coded in LOINC",
+        "definition": "The laboratory test. Include the LOINC code; the ACME test code may be sent as an extra coding.",
+        "binding": {
+          "strength": "extensible",
+          "valueSet": "https://fake-acme.org/fhir/ValueSet/ACME-lab-tests-loinc"
+        },
+        "mapping": [
+          {
+            "identity": "acme-lm-lab-result",
+            "map": "ACMELabResult.testCode"
+          }
+        ]
       },
       {
         "id": "Observation.subject",
@@ -58,12 +87,24 @@
             ]
           }
         ],
-        "min": 1
+        "min": 1,
+        "mapping": [
+          {
+            "identity": "acme-lm-lab-result",
+            "map": "ACMELabResult.patient"
+          }
+        ]
       },
       {
         "id": "Observation.effective[x]",
         "path": "Observation.effective[x]",
-        "min": 1
+        "min": 1,
+        "mapping": [
+          {
+            "identity": "acme-lm-lab-result",
+            "map": "ACMELabResult.resultDateTime"
+          }
+        ]
       },
       {
         "id": "Observation.performer",
@@ -75,6 +116,12 @@
               "https://fake-acme.org/fhir/StructureDefinition/ACME-base-practitioner",
               "https://fake-acme.org/fhir/StructureDefinition/ACME-base-organization"
             ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "acme-lm-lab-result",
+            "map": "ACMELabResult.performer"
           }
         ]
       }

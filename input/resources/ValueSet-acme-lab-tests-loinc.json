@@ -1,0 +1,42 @@
+{
+  "resourceType": "ValueSet",
+  "id": "acme-lab-tests-loinc",
+  "url": "https://fake-acme.org/fhir/ValueSet/ACME-lab-tests-loinc",
+  "version": "5.0.0",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMELabTestsLOINC",
+  "title": "ACME Lab Tests (LOINC)",
+  "description": "The LOINC codes for the laboratory tests ACME exchanges.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "2339-0",
+            "display": "Glucose [Mass/volume] in Blood"
+          },
+          {
+            "code": "4548-4",
+            "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+          },
+          {
+            "code": "2160-0",
+            "display": "Creatinine [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "2823-3",
+            "display": "Potassium [Moles/volume] in Serum or Plasma"
+          },
+          {
+            "code": "2951-2",
+            "display": "Sodium [Moles/volume] in Serum or Plasma"
+          }
+        ]
+      }
+    ]
+  }
+}

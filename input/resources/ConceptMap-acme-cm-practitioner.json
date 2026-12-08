@@ -1,0 +1,32 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "acme-cm-practitioner",
+  "url": "https://fake-acme.org/fhir/ConceptMap/ACME-cm-practitioner",
+  "version": "5.0.0",
+  "status": "active",
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMECmPractitioner",
+  "title": "ACME Practitioner logical model to ACME Base Practitioner",
+  "description": "Maps the ACME Practitioner logical model to the ACME Base Practitioner profile.",
+  "sourceUri": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-practitioner",
+  "targetUri": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-practitioner",
+  "group": [
+    {
+      "source": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-practitioner",
+      "target": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-practitioner",
+      "element": [
+        {
+          "code": "ACMEPractitioner.practitionerNumber",
+          "display": "ACME practitioner number",
+          "target": [
+            {
+              "code": "Practitioner.identifier:acmeIdentifier",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

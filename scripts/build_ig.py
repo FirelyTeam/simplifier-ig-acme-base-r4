@@ -127,7 +127,8 @@ def build_artifacts(artifacts):
         print(f"  {len(groups[name])} {name} page(s)")
     write_toc(artifacts, toc)
     if (artifacts / "structuredefinition").is_dir():
-        profile_diagram.main(artifacts / "structuredefinition" / "index.page.md")
+        profile_diagram.main(artifacts / "structuredefinition" / "index.page.md",
+                             *artifacts.parent.rglob("profile-relationships.page.md"))
 
 
 def found_entries(folder):

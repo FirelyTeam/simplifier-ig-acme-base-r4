@@ -24,8 +24,14 @@
         "system": "http://loinc.org",
         "code": "2339-0",
         "display": "Glucose [Mass/volume] in Blood"
+      },
+      {
+        "system": "https://fake-acme.org/fhir/CodeSystem/ACME-lab-test-codes",
+        "code": "GLU",
+        "display": "Glucose, blood"
       }
-    ]
+    ],
+    "text": "Glucose, blood"
   },
   "subject": {
     "reference": "Patient/acme-patient-amy-baba",

@@ -1,13 +1,21 @@
 ---
 topic: namingsystem-acme-practitioner-identifier
-canonical: 
-expand: 2
+subject: NamingSystem/acme-practitioner-identifier
+expand: yes
 ---
 
 ## {{page-title}}
 
-  {{page:Resource-Meta-Table}}
-  
-  {{page:FQL-get-resource-description}}
+<fql>
+	from NamingSystem
+	where id = 'acme-practitioner-identifier'
+	select Name: name, Status: status, Kind: kind, Description: description
+</fql>
 
-  {{page:resource-view-render}}
+<fql>
+	from NamingSystem
+	where id = 'acme-practitioner-identifier'
+	select join uniqueId { Type: type, Identifier: value, Preferred: preferred }
+</fql>
+
+{{page:Resource-View-Example}}

@@ -10,6 +10,12 @@ ACME Base Profiles R4 holds the profiles that all ACME projects and products bui
 
 The profiles are based on FHIR R4 core only, so they can be used in any jurisdiction.
 
+## Scope
+
+In scope: the identity of patients, practitioners and organizations in ACME systems, and the minimum every ACME laboratory result carries.
+
+Out of scope: use-case rules such as Must Support, required terminology and search behaviour. Those belong in the project guides that build on this one.
+
 ## Profiles
 
 | Profile | Based on | What it adds |
@@ -19,36 +25,9 @@ The profiles are based on FHIR R4 core only, so they can be used in any jurisdic
 | {{pagelink:structuredefinition-acme-base-organization, text:ACME Base Organization}} | Organization | An ACME organization identifier and a name are required. |
 | {{pagelink:structuredefinition-acme-base-observation-lab, text:ACME Base Laboratory Observation}} | Observation | Category *laboratory*, an ACME patient as subject and an effective time are required. |
 
-## Identifier systems
+## How this guide is organised
 
-ACME identifiers use these systems, each defined by a NamingSystem in this guide:
-
-| Identifies | System |
-|---|---|
-| Patients | `https://fake-acme.org/fhir/NamingSystem/Patient-Identifier` |
-| Practitioners | `https://fake-acme.org/fhir/NamingSystem/Practitioner-Identifier` |
-| Organizations | `https://fake-acme.org/fhir/NamingSystem/Organization-Identifier` |
-
-## Using this package
-
-Add the package to the `dependencies` in your project's `package.json`:
-
-```json
-"dependencies": {
-  "hl7.fhir.r4.core": "4.0.1",
-  "acme.base.r4": "5.0.0"
-}
-```
-
-Then set the `baseDefinition` of your profile to the canonical URL of the ACME base profile, for example `https://fake-acme.org/fhir/StructureDefinition/ACME-base-patient`.
-
-## Changes in version 5.0.0
-
-Version 5.0.0 is a breaking change from 4.x:
-
-- The profiles are based on FHIR R4 core instead of US Core. The package no longer depends on `hl7.fhir.us.core`.
-- The race and ethnicity slices are gone, because those extensions are defined by US Core.
-- The identifier slice is renamed from `ACMEcorpIdentifier` to `acmeIdentifier`, and its `value` is now required.
-- The BirthSex ValueSet and the smoking status profile are removed.
-- NamingSystems for the three ACME identifier systems are added.
-- The canonical URLs of the profiles are unchanged.
+- **{{pagelink:guidance, text:Guidance}}**: conformance rules, {{pagelink:identifiers, text:ACME identifiers}} and {{pagelink:security, text:security}}.
+- **Artifacts**: every profile, logical model, ConceptMap, CapabilityStatement, CodeSystem, ValueSet, NamingSystem and example, with its structure and JSON.
+- **{{pagelink:downloads, text:Downloads}}**: the package and how to depend on it.
+- **{{pagelink:change-log, text:Change log}}**: what changed in each version. Version 5.0.0 is a breaking change from 4.x.

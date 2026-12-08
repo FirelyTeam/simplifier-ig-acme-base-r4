@@ -27,6 +27,70 @@
     "resource": [
       {
         "reference": {
+          "reference": "CapabilityStatement/acme-cs-receiver"
+        },
+        "name": "ACME Receiver",
+        "description": "Expected capabilities of a system that receives ACME patients, practitioners, organizations and laboratory results.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CapabilityStatement/acme-cs-sender"
+        },
+        "name": "ACME Sender",
+        "description": "Expected capabilities of a system that sends ACME patients, practitioners, organizations and laboratory results to an ACME receiver.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/acme-lab-test-codes"
+        },
+        "name": "ACME Lab Test Codes",
+        "description": "The codes ACME's own laboratory systems use for laboratory tests.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ConceptMap/acme-cm-lab-result"
+        },
+        "name": "ACME Laboratory Result logical model to ACME Base Laboratory Observation",
+        "description": "Maps the ACME Laboratory Result logical model to the ACME Base Laboratory Observation profile.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ConceptMap/acme-cm-lab-test-codes-loinc"
+        },
+        "name": "ACME Lab Test Codes to LOINC",
+        "description": "Maps each ACME laboratory test code to its LOINC code.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ConceptMap/acme-cm-organization"
+        },
+        "name": "ACME Organization logical model to ACME Base Organization",
+        "description": "Maps the ACME Organization logical model to the ACME Base Organization profile.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ConceptMap/acme-cm-patient"
+        },
+        "name": "ACME Patient logical model to ACME Base Patient",
+        "description": "Maps the ACME Patient logical model to the ACME Base Patient profile.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ConceptMap/acme-cm-practitioner"
+        },
+        "name": "ACME Practitioner logical model to ACME Base Practitioner",
+        "description": "Maps the ACME Practitioner logical model to the ACME Base Practitioner profile.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
           "reference": "NamingSystem/acme-organization-identifier"
         },
         "name": "ACMEOrganizationIdentifier",
@@ -83,9 +147,73 @@
       },
       {
         "reference": {
+          "reference": "StructureDefinition/acme-lm-lab-result"
+        },
+        "name": "ACME Laboratory Result logical model",
+        "description": "The information ACME needs to record about a laboratory result.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/acme-lm-organization"
+        },
+        "name": "ACME Organization logical model",
+        "description": "The information ACME needs to record about an organization.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/acme-lm-patient"
+        },
+        "name": "ACME Patient logical model",
+        "description": "The information ACME needs to record about a patient.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/acme-lm-practitioner"
+        },
+        "name": "ACME Practitioner logical model",
+        "description": "The information ACME needs to record about a practitioner.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/acme-lab-test-codes"
+        },
+        "name": "ACME Lab Test Codes",
+        "description": "All ACME laboratory test codes.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/acme-lab-tests-loinc"
+        },
+        "name": "ACME Lab Tests (LOINC)",
+        "description": "The LOINC codes for the laboratory tests ACME exchanges.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Observation/acme-observation-lab-creatinine"
+        },
+        "name": "Acme Observation Lab Creatinine",
+        "description": "Observation for Amy Baba",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-observation-lab"
+      },
+      {
+        "reference": {
           "reference": "Observation/acme-observation-lab-glucose"
         },
         "name": "Acme Observation Lab Glucose",
+        "description": "Observation for Amy Baba",
+        "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-observation-lab"
+      },
+      {
+        "reference": {
+          "reference": "Observation/acme-observation-lab-hba1c"
+        },
+        "name": "Acme Observation Lab Hba1C",
         "description": "Observation for Amy Baba",
         "exampleCanonical": "https://fake-acme.org/fhir/StructureDefinition/ACME-base-observation-lab"
       },
@@ -117,10 +245,120 @@
       "generation": "generated",
       "page": [
         {
+          "nameUrl": "Home/guidance",
+          "title": "Guidance",
+          "generation": "generated",
+          "page": [
+            {
+              "nameUrl": "Home/guidance/identifiers.page.md",
+              "title": "Identifiers",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "Home/guidance/profile-relationships.page.md",
+              "title": "Profile relationships",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "Home/guidance/security.page.md",
+              "title": "Security",
+              "generation": "markdown"
+            }
+          ]
+        },
+        {
           "nameUrl": "Home/artifacts",
           "title": "Artifacts",
           "generation": "generated",
           "page": [
+            {
+              "nameUrl": "Home/artifacts/capabilitystatement",
+              "title": "CapabilityStatement",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/capabilitystatement/acme-cs-receiver.page.md",
+                  "title": "acme-cs-receiver",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/capabilitystatement/acme-cs-sender.page.md",
+                  "title": "acme-cs-sender",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "Home/artifacts/codesystem",
+              "title": "CodeSystem",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/codesystem/acme-lab-test-codes.page.md",
+                  "title": "acme-lab-test-codes",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "Home/artifacts/conceptmap",
+              "title": "ConceptMap",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/conceptmap/acme-cm-lab-result.page.md",
+                  "title": "acme-cm-lab-result",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/conceptmap/acme-cm-lab-test-codes-loinc.page.md",
+                  "title": "acme-cm-lab-test-codes-loinc",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/conceptmap/acme-cm-organization.page.md",
+                  "title": "acme-cm-organization",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/conceptmap/acme-cm-patient.page.md",
+                  "title": "acme-cm-patient",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/conceptmap/acme-cm-practitioner.page.md",
+                  "title": "acme-cm-practitioner",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "Home/artifacts/logical",
+              "title": "Logical",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/logical/acme-lm-lab-result.page.md",
+                  "title": "acme-lm-lab-result",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/logical/acme-lm-organization.page.md",
+                  "title": "acme-lm-organization",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/logical/acme-lm-patient.page.md",
+                  "title": "acme-lm-patient",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/logical/acme-lm-practitioner.page.md",
+                  "title": "acme-lm-practitioner",
+                  "generation": "markdown"
+                }
+              ]
+            },
             {
               "nameUrl": "Home/artifacts/namingsystem",
               "title": "NamingSystem",
@@ -171,13 +409,40 @@
               ]
             },
             {
+              "nameUrl": "Home/artifacts/valueset",
+              "title": "ValueSet",
+              "generation": "generated",
+              "page": [
+                {
+                  "nameUrl": "Home/artifacts/valueset/acme-lab-test-codes.page.md",
+                  "title": "acme-lab-test-codes",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/valueset/acme-lab-tests-loinc.page.md",
+                  "title": "acme-lab-tests-loinc",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
               "nameUrl": "Home/artifacts/examples",
               "title": "Examples",
               "generation": "generated",
               "page": [
                 {
+                  "nameUrl": "Home/artifacts/examples/acme-observation-lab-creatinine.page.md",
+                  "title": "acme-observation-lab-creatinine",
+                  "generation": "markdown"
+                },
+                {
                   "nameUrl": "Home/artifacts/examples/acme-observation-lab-glucose.page.md",
                   "title": "acme-observation-lab-glucose",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "Home/artifacts/examples/acme-observation-lab-hba1c.page.md",
+                  "title": "acme-observation-lab-hba1c",
                   "generation": "markdown"
                 },
                 {
@@ -198,6 +463,16 @@
               ]
             }
           ]
+        },
+        {
+          "nameUrl": "Home/downloads.page.md",
+          "title": "Downloads",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "Home/change-log.page.md",
+          "title": "Change log",
+          "generation": "markdown"
         }
       ]
     }

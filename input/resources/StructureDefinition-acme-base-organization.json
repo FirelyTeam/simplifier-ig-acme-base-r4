@@ -15,6 +15,13 @@
   "type": "Organization",
   "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Organization",
   "derivation": "constraint",
+  "mapping": [
+    {
+      "identity": "acme-lm-organization",
+      "uri": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-organization",
+      "name": "ACME Organization logical model"
+    }
+  ],
   "differential": {
     "element": [
       {
@@ -38,7 +45,13 @@
         "short": "ACME organization identifier",
         "definition": "The identifier ACME assigns to every organization.",
         "min": 1,
-        "max": "1"
+        "max": "1",
+        "mapping": [
+          {
+            "identity": "acme-lm-organization",
+            "map": "ACMEOrganization.organizationNumber"
+          }
+        ]
       },
       {
         "id": "Organization.identifier:acmeIdentifier.system",
@@ -54,7 +67,13 @@
       {
         "id": "Organization.name",
         "path": "Organization.name",
-        "min": 1
+        "min": 1,
+        "mapping": [
+          {
+            "identity": "acme-lm-organization",
+            "map": "ACMEOrganization.name"
+          }
+        ]
       }
     ]
   }

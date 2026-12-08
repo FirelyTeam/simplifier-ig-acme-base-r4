@@ -1,0 +1,20 @@
+{
+  "resourceType": "ValueSet",
+  "id": "acme-lab-test-codes",
+  "url": "https://fake-acme.org/fhir/ValueSet/ACME-lab-test-codes",
+  "version": "5.0.0",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMELabTestCodes",
+  "title": "ACME Lab Test Codes",
+  "description": "All ACME laboratory test codes.",
+  "compose": {
+    "include": [
+      {
+        "system": "https://fake-acme.org/fhir/CodeSystem/ACME-lab-test-codes"
+      }
+    ]
+  }
+}

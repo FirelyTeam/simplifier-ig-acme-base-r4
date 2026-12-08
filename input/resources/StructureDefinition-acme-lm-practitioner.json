@@ -1,0 +1,43 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "acme-lm-practitioner",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-practitioner",
+  "version": "5.0.0",
+  "status": "active",
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMEPractitioner",
+  "title": "ACME Practitioner logical model",
+  "description": "The information ACME needs to record about a practitioner.",
+  "purpose": "ACME systems must identify every practitioner the same way.",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://fake-acme.org/fhir/StructureDefinition/ACMEPractitioner",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "ACMEPractitioner",
+        "path": "ACMEPractitioner",
+        "short": "ACME Practitioner",
+        "definition": "The information ACME needs to record about a practitioner."
+      },
+      {
+        "id": "ACMEPractitioner.practitionerNumber",
+        "path": "ACMEPractitioner.practitionerNumber",
+        "short": "ACME practitioner number",
+        "definition": "The number ACME assigns to every practitioner.",
+        "requirements": "Every practitioner must be identifiable across all ACME systems by one number.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Identifier"
+          }
+        ]
+      }
+    ]
+  }
+}

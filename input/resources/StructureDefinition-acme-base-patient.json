@@ -15,6 +15,13 @@
   "type": "Patient",
   "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
   "derivation": "constraint",
+  "mapping": [
+    {
+      "identity": "acme-lm-patient",
+      "uri": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-patient",
+      "name": "ACME Patient logical model"
+    }
+  ],
   "differential": {
     "element": [
       {
@@ -38,7 +45,13 @@
         "short": "ACME patient identifier",
         "definition": "The identifier ACME assigns to every patient.",
         "min": 1,
-        "max": "1"
+        "max": "1",
+        "mapping": [
+          {
+            "identity": "acme-lm-patient",
+            "map": "ACMEPatient.patientNumber"
+          }
+        ]
       },
       {
         "id": "Patient.identifier:acmeIdentifier.system",
@@ -57,6 +70,12 @@
         "type": [
           {
             "code": "dateTime"
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "acme-lm-patient",
+            "map": "ACMEPatient.dateOfDeath"
           }
         ]
       },
@@ -77,6 +96,12 @@
               "http://hl7.org/fhir/StructureDefinition/PractitionerRole"
             ]
           }
+        ],
+        "mapping": [
+          {
+            "identity": "acme-lm-patient",
+            "map": "ACMEPatient.generalPractitioner"
+          }
         ]
       },
       {
@@ -88,6 +113,12 @@
             "targetProfile": [
               "https://fake-acme.org/fhir/StructureDefinition/ACME-base-organization"
             ]
+          }
+        ],
+        "mapping": [
+          {
+            "identity": "acme-lm-patient",
+            "map": "ACMEPatient.managingOrganization"
           }
         ]
       }

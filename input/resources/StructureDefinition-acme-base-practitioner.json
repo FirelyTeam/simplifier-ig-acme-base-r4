@@ -15,6 +15,13 @@
   "type": "Practitioner",
   "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Practitioner",
   "derivation": "constraint",
+  "mapping": [
+    {
+      "identity": "acme-lm-practitioner",
+      "uri": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-practitioner",
+      "name": "ACME Practitioner logical model"
+    }
+  ],
   "differential": {
     "element": [
       {
@@ -38,7 +45,13 @@
         "short": "ACME practitioner identifier",
         "definition": "The identifier ACME assigns to every practitioner.",
         "min": 1,
-        "max": "1"
+        "max": "1",
+        "mapping": [
+          {
+            "identity": "acme-lm-practitioner",
+            "map": "ACMEPractitioner.practitionerNumber"
+          }
+        ]
       },
       {
         "id": "Practitioner.identifier:acmeIdentifier.system",

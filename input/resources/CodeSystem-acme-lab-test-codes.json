@@ -1,0 +1,44 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "acme-lab-test-codes",
+  "url": "https://fake-acme.org/fhir/CodeSystem/ACME-lab-test-codes",
+  "version": "5.0.0",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMELabTestCodes",
+  "title": "ACME Lab Test Codes",
+  "description": "The codes ACME's own laboratory systems use for laboratory tests.",
+  "caseSensitive": true,
+  "valueSet": "https://fake-acme.org/fhir/ValueSet/ACME-lab-test-codes",
+  "content": "complete",
+  "count": 5,
+  "concept": [
+    {
+      "code": "GLU",
+      "display": "Glucose, blood",
+      "definition": "Glucose concentration in a blood sample."
+    },
+    {
+      "code": "HBA1C",
+      "display": "HbA1c",
+      "definition": "Glycated haemoglobin as a percentage of total haemoglobin."
+    },
+    {
+      "code": "CREA",
+      "display": "Creatinine, serum",
+      "definition": "Creatinine concentration in serum or plasma."
+    },
+    {
+      "code": "K",
+      "display": "Potassium, serum",
+      "definition": "Potassium concentration in serum or plasma."
+    },
+    {
+      "code": "NA",
+      "display": "Sodium, serum",
+      "definition": "Sodium concentration in serum or plasma."
+    }
+  ]
+}

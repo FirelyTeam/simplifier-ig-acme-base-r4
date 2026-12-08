@@ -1,0 +1,103 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "acme-lm-lab-result",
+  "url": "https://fake-acme.org/fhir/StructureDefinition/ACME-lm-lab-result",
+  "version": "5.0.0",
+  "status": "active",
+  "date": "2026-12-08",
+  "publisher": "ACME",
+  "name": "ACMELabResult",
+  "title": "ACME Laboratory Result logical model",
+  "description": "The information ACME needs to record about a laboratory result.",
+  "purpose": "Laboratory results must be recognisable as such, belong to one patient and be placed in time.",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "https://fake-acme.org/fhir/StructureDefinition/ACMELabResult",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "ACMELabResult",
+        "path": "ACMELabResult",
+        "short": "ACME Laboratory Result",
+        "definition": "The information ACME needs to record about a laboratory result."
+      },
+      {
+        "id": "ACMELabResult.laboratoryCategory",
+        "path": "ACMELabResult.laboratoryCategory",
+        "short": "Laboratory category",
+        "definition": "Marks the result as a laboratory result.",
+        "requirements": "Laboratory results are listed separately from other observations.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "ACMELabResult.testCode",
+        "path": "ACMELabResult.testCode",
+        "short": "Test code",
+        "definition": "Which laboratory test the result is for, as coded by ACME's laboratory systems.",
+        "requirements": "Results are coded with ACME's own test codes, which are mapped to LOINC for exchange.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "https://fake-acme.org/fhir/ValueSet/ACME-lab-test-codes"
+        }
+      },
+      {
+        "id": "ACMELabResult.patient",
+        "path": "ACMELabResult.patient",
+        "short": "Patient",
+        "definition": "The patient the result is about.",
+        "requirements": "A laboratory result is always about one known ACME patient.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "ACMELabResult.resultDateTime",
+        "path": "ACMELabResult.resultDateTime",
+        "short": "Result date and time",
+        "definition": "The clinically relevant time of the result, usually when the specimen was taken.",
+        "requirements": "Results are plotted over time, so every result needs a time.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "ACMELabResult.performer",
+        "path": "ACMELabResult.performer",
+        "short": "Performer",
+        "definition": "The laboratory or practitioner responsible for the result.",
+        "requirements": "Users must be able to contact whoever is responsible for a result.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  }
+}
