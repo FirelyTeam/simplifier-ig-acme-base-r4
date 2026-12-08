@@ -6,7 +6,7 @@
   "name": "ACMEBaseOrganization",
   "title": "ACME Base Organization",
   "status": "active",
-  "date": "2026-12-04",
+  "date": "2026-12-08",
   "publisher": "ACME",
   "description": "Base profile for an organization in ACME systems: every organization has a name and an ACME organization identifier.",
   "fhirVersion": "4.0.1",

@@ -6,7 +6,7 @@
   "name": "ACMEBaseObservationLab",
   "title": "ACME Base Laboratory Observation",
   "status": "active",
-  "date": "2026-12-04",
+  "date": "2026-12-08",
   "publisher": "ACME",
   "description": "Base profile for a laboratory result in ACME systems: a laboratory Observation about an ACME patient.",
   "fhirVersion": "4.0.1",

@@ -6,7 +6,7 @@
   "name": "ACMEBasePractitioner",
   "title": "ACME Base Practitioner",
   "status": "active",
-  "date": "2026-12-04",
+  "date": "2026-12-08",
   "publisher": "ACME",
   "description": "Base profile for a practitioner in ACME systems: every practitioner has an ACME practitioner identifier.",
   "fhirVersion": "4.0.1",

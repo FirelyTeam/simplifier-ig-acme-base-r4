@@ -6,7 +6,7 @@
   "name": "ACMEBasePatient",
   "title": "ACME Base Patient",
   "status": "active",
-  "date": "2026-12-04",
+  "date": "2026-12-08",
   "publisher": "ACME",
   "description": "Base profile for a patient in ACME systems: every patient has an ACME patient identifier.",
   "fhirVersion": "4.0.1",
