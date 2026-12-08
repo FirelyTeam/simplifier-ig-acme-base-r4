@@ -6,9 +6,9 @@ This is an example Simplifier project for the fictional ACME organisation: a rea
 
 | | |
 |---|---|
-| Package | [`acme.base.r4`](https://simplifier.net/packages/acme.base.r4) |
-| Simplifier project | [ACME Base Profiles R4](https://simplifier.net/acmebaseprofilesr4) |
-| Implementation Guide | [acme-base-r4](https://simplifier.net/guide/acme-base-r4) |
+| Package | [`acme.base.r4`](https://simplifier.net/packages/acme.base.r4/) |
+| Simplifier project | [ACME Base Profiles R4](https://simplifier.net/ACMEBaseProfilesR4) |
+| Implementation Guide | [ACME Base Profiles R4 Implementation Guide](https://simplifier.net/guide/acmebaseprofiles-r4) |
 | Canonical base | `https://fake-acme.org/fhir` |
 | FHIR version | R4 (4.0.1) |
 
