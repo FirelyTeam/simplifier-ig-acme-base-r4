@@ -4,7 +4,7 @@ topic: change-log
 
 ## Change log
 
-### 5.0.0
+### Unreleased
 
 Breaking change: the profiles no longer depend on US Core. Canonical URLs are unchanged.
 

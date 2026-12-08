@@ -17,17 +17,21 @@ This is an example Simplifier project for the fictional ACME organisation: a rea
 | Type | Content |
 |------|---------|
 | Profiles | ACME Base Patient, Practitioner, Organization and Laboratory Observation |
+| Logical models | The requirements behind each profile, with a ConceptMap from each model to its profile |
+| Terminology | ACME Lab Test Codes (CodeSystem and ValueSet), ACME Lab Tests (LOINC) ValueSet and a ConceptMap between them |
+| CapabilityStatements | ACME Sender (client) and ACME Receiver (server) |
 | NamingSystems | ACME patient, practitioner and organization identifier systems |
-| Examples | A patient, practitioner, organization and laboratory result |
+| Examples | A patient, practitioner, organization and three laboratory results |
 
 Projects that build on these profiles, such as [simplifier-ig-acme-hypertension-r4](https://github.com/FirelyTeam/simplifier-ig-acme-hypertension-r4), add `acme.base.r4` to the dependencies in their `package.json`.
 
 ## Branches and releases
 
-- `main` holds stable releases only. Every release is a tagged merge from `develop` (`v5.0.0`, ...).
-- `develop` is where work happens. Open pull requests against `develop`.
+- `develop` is where work happens. Open pull requests against `develop`. The Simplifier project follows `develop`, so the live guide is the current build.
+- `release/x.y.z` branches prepare a release: version numbers, dates and last fixes.
+- `main` holds releases only. Every release is a merge of a release branch, tagged `vx.y.z`, with a GitHub release and a package and guide version on Simplifier.
 
-See [release-notes.md](release-notes.md) for what changed in each version.
+See [RELEASING.md](RELEASING.md) for the steps, and the [change log](guides/acme-base-r4/Home/change-log.page.md) for what changed in each version.
 
 ## Repository structure
 
