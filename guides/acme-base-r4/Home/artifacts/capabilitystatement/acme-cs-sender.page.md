@@ -1,6 +1,8 @@
 ---
 topic: capabilitystatement-acme-cs-sender
 canonical: https://fake-acme.org/fhir/CapabilityStatement/ACME-cs-sender
+resource-status: active
+computable-name: ACMESender
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:Resource-Meta-Table}}
 
-  {{page:FQL-get-resource-description}}
+  Expected capabilities of a system that sends ACME patients, practitioners, organizations and laboratory results to an ACME receiver.
 
 ### Supported profiles
 

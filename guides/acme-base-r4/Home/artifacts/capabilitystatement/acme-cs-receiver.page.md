@@ -1,6 +1,8 @@
 ---
 topic: capabilitystatement-acme-cs-receiver
 canonical: https://fake-acme.org/fhir/CapabilityStatement/ACME-cs-receiver
+resource-status: active
+computable-name: ACMEReceiver
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:Resource-Meta-Table}}
 
-  {{page:FQL-get-resource-description}}
+  Expected capabilities of a system that receives ACME patients, practitioners, organizations and laboratory results.
 
 ### Supported profiles
 

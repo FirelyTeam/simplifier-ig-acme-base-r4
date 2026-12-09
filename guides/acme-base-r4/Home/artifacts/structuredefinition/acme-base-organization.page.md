@@ -1,6 +1,9 @@
 ---
 topic: structuredefinition-acme-base-organization
 canonical: https://fake-acme.org/fhir/StructureDefinition/ACME-base-organization
+parent: http://hl7.org/fhir/StructureDefinition/Organization
+resource-status: active
+computable-name: ACMEBaseOrganization
 expand: 2
 buttons: yes
 ---
@@ -9,9 +12,19 @@ buttons: yes
 
   {{page:profile-meta-table}}
   
-  {{page:FQL-get-resource-description}}
+  Base profile for an organization in ACME systems: every organization has a name and an ACME organization identifier.
 
   {{page:resource-view-tree}}
+
+### Examples
+
+<fql>
+	from Organization
+	where meta.profile contains %canonical
+	select
+		Example: '{{pagelink:example-' + id + '}}'
+	order by Example
+</fql>
 
 ### Referenced by
 

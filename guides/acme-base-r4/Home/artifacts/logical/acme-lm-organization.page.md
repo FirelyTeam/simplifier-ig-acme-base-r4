@@ -1,6 +1,8 @@
 ---
 topic: logical-acme-lm-organization
 canonical: https://fake-acme.org/fhir/StructureDefinition/ACME-lm-organization
+resource-status: active
+computable-name: ACMEOrganization
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:resource-meta-table}}
 
-  {{page:FQL-get-resource-description}}
+  The information ACME needs to record about an organization.
 
 ### Logical model content
 

@@ -1,6 +1,8 @@
 ---
 topic: conceptmap-acme-cm-practitioner
 canonical: https://fake-acme.org/fhir/ConceptMap/ACME-cm-practitioner
+resource-status: active
+computable-name: ACMECmPractitioner
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:Resource-Meta-Table}}
 
-  {{page:FQL-get-resource-description}}
+  Maps the ACME Practitioner logical model to the ACME Base Practitioner profile.
 
 ### Mapping
 

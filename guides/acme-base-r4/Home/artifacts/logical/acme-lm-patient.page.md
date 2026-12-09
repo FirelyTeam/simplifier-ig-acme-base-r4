@@ -1,6 +1,8 @@
 ---
 topic: logical-acme-lm-patient
 canonical: https://fake-acme.org/fhir/StructureDefinition/ACME-lm-patient
+resource-status: active
+computable-name: ACMEPatient
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:resource-meta-table}}
 
-  {{page:FQL-get-resource-description}}
+  The information ACME needs to record about a patient.
 
 ### Logical model content
 

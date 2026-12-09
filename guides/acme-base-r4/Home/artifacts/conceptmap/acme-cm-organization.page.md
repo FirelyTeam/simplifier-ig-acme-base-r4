@@ -1,6 +1,8 @@
 ---
 topic: conceptmap-acme-cm-organization
 canonical: https://fake-acme.org/fhir/ConceptMap/ACME-cm-organization
+resource-status: active
+computable-name: ACMECmOrganization
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:Resource-Meta-Table}}
 
-  {{page:FQL-get-resource-description}}
+  Maps the ACME Organization logical model to the ACME Base Organization profile.
 
 ### Mapping
 

@@ -1,6 +1,8 @@
 ---
 topic: conceptmap-acme-cm-patient
 canonical: https://fake-acme.org/fhir/ConceptMap/ACME-cm-patient
+resource-status: active
+computable-name: ACMECmPatient
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:Resource-Meta-Table}}
 
-  {{page:FQL-get-resource-description}}
+  Maps the ACME Patient logical model to the ACME Base Patient profile.
 
 ### Mapping
 

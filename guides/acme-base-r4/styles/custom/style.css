@@ -2008,6 +2008,13 @@ p, li, td {
     font-size: 12px;
 }
 
+/* Bootstrap sets code to nowrap: long FHIRPath constraints would stretch the
+   Detailed Descriptions table past the page and push the Obligations actors off-screen */
+table.dict code {
+    white-space: normal;
+    word-break: break-word;
+}
+
 h1, h2, h3, h4, h5, h6, .title {
     font-family: var(--acme-font-heading);
     color: var(--acme-navy);
@@ -2180,4 +2187,171 @@ div.itoc.page-toc {
     #segment-header > .container { grid-template-columns: 1fr; gap: 6px; padding-top: 10px; padding-bottom: 10px; }
     #ig-status { text-align: left; }
     div.itoc.page-toc { float: none; width: auto; margin: 0 0 16px 0; }
+}
+
+/* Mermaid draws inside a <pre>: undo the code font, the pre wrapping and Bootstrap's .label,
+   so labels render in the font and size Mermaid measured them with. */
+pre.mermaid {
+    font-family: var(--acme-font-body) !important;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    background: #ffffff;
+}
+pre.mermaid p { margin: 0; color: inherit; }  /* page p colour would override the label colour */
+pre.mermaid .label {
+    font-size: 100%;
+    font-weight: 400;
+    line-height: 1.5;
+    padding: 0;
+    color: inherit;
+}
+pre.mermaid foreignObject { overflow: visible; }  /* rounding: text a pixel or two wider than Mermaid measured */
+
+/* ------------------------------------------------------------------ */
+/* Diagram viewer: "Expand diagram" dialog for Mermaid diagrams.        */
+/* The script is at the end of master.html.                             */
+/* ------------------------------------------------------------------ */
+.acme-diagram-button {
+    font: 600 14px/1.4 var(--acme-font-body);
+    min-height: 36px;
+    padding: 0.4rem 0.75rem;
+    border: 2px solid var(--acme-navy);
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--acme-navy);
+    cursor: pointer;
+}
+.acme-diagram-button:hover, .acme-diagram-button:focus-visible {
+    background: var(--acme-navy);
+    color: #ffffff;
+}
+.acme-diagram-expand { display: block; margin: 1rem 0 0.25rem auto; }
+pre.mermaid[data-expandable] { cursor: zoom-in; }
+
+.acme-diagram-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    width: calc(100vw - 2rem);
+    height: calc(100vh - 2rem);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 2px solid var(--acme-navy);
+    background: #ffffff;
+}
+.acme-diagram-dialog::backdrop { background: rgb(21 66 87 / 65%); }  /* --acme-navy-dark */
+.acme-diagram-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--acme-line);
+    font-family: var(--acme-font-body);
+    color: var(--acme-navy);
+}
+.acme-diagram-bar output { min-width: 3.5rem; text-align: center; }
+.acme-diagram-bar .acme-diagram-button:last-child { margin-left: auto; }
+.acme-diagram-canvas { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.acme-diagram-canvas pre.mermaid {
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    background: #ffffff;
+    cursor: auto;
+}
+html:has(.acme-diagram-dialog[open]) { overflow: hidden; }  /* no page scrolling behind the dialog */
+
+/* Tabs (<tabs> on the pages, rendered as .cool-tabs): underlined in ACME navy instead of
+   Simplifier's filled cyan tab, and no box around the tab content */
+.cool-tabs .nav-tabs {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #e3eaee;
+}
+.cool-tabs .nav-tabs > li { margin-bottom: -1px; }
+.cool-tabs .nav-tabs > li > a,
+.cool-tabs .nav-tabs > li > a:hover,
+.cool-tabs .nav-tabs > li > a:focus {
+    margin-right: 0.25rem;
+    padding: 0.5rem 0.9rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #5b6b73;
+    font: 500 15px/1.4 var(--acme-font-body);
+}
+.cool-tabs .nav-tabs > li > a:hover,
+.cool-tabs .nav-tabs > li > a:focus-visible {
+    color: var(--acme-navy);
+    border-bottom-color: var(--acme-line);
+}
+.cool-tabs .nav-tabs > li.active > a,
+.cool-tabs .nav-tabs > li.active > a:hover,
+.cool-tabs .nav-tabs > li.active > a:focus {
+    border: 0;
+    border-bottom: 3px solid var(--acme-navy);
+    background: transparent;
+    color: var(--acme-navy);
+    font-weight: 700;
+}
+.cool-tabs .tab-content { border: 0; }
+
+/* Tree view buttons (diff / hybrid / snapshot, and the settings): an ACME segmented control
+   in the style of .acme-diagram-button instead of Simplifier's light blue */
+.stu3-treetable .treetable-buttons .tree-control { width: auto; }
+.stu3-treetable .treetable-buttons .tree-control,
+.stu3-treetable .treetable-buttons .tree-settings {
+    display: inline-flex;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button {
+    width: auto;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--acme-navy);
+    border-radius: 0;
+    background: #ffffff;
+    color: var(--acme-navy);
+    font: 500 13px/1.4 var(--acme-font-body);
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button + .tree-button,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button + .tree-button {
+    border-left: 0;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button:first-child,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:first-child {
+    border-radius: 4px 0 0 4px;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button:last-child,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:last-child {
+    border-radius: 0 4px 4px 0;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button:only-child,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:only-child {
+    border-radius: 4px;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button:hover,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:hover {
+    background: #eaf1f4;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button.active,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button.active {
+    background: var(--acme-navy);
+    color: #ffffff;
+}
+.stu3-treetable .treetable-buttons .tree-control .tree-button:focus-visible,
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:focus-visible {
+    outline: 2px solid var(--acme-cyan);
+    outline-offset: 1px;
+}
+.stu3-treetable .treetable-buttons .tree-settings .tree-button:disabled:not(.active) {
+    border-color: #c4d0d6;
+    background: #f1f4f5;
+    color: #9aa7ad;
+}
+
+@media print {
+    .acme-diagram-expand, .acme-diagram-dialog { display: none !important; }
 }

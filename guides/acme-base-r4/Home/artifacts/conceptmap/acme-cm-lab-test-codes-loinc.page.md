@@ -1,6 +1,8 @@
 ---
 topic: conceptmap-acme-cm-lab-test-codes-loinc
 canonical: https://fake-acme.org/fhir/ConceptMap/ACME-cm-lab-test-codes-loinc
+resource-status: active
+computable-name: ACMECmLabTestCodesLOINC
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:Resource-Meta-Table}}
 
-  {{page:FQL-get-resource-description}}
+  Maps each ACME laboratory test code to its LOINC code.
 
 ### Mapping
 

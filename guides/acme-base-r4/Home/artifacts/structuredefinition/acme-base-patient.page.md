@@ -1,6 +1,9 @@
 ---
 topic: structuredefinition-acme-base-patient
 canonical: https://fake-acme.org/fhir/StructureDefinition/ACME-base-patient
+parent: http://hl7.org/fhir/StructureDefinition/Patient
+resource-status: active
+computable-name: ACMEBasePatient
 expand: 2
 buttons: yes
 ---
@@ -9,9 +12,19 @@ buttons: yes
 
   {{page:profile-meta-table}}
   
-  {{page:FQL-get-resource-description}}
+  Base profile for a patient in ACME systems: every patient has an ACME patient identifier.
 
   {{page:resource-view-tree}}
+
+### Examples
+
+<fql>
+	from Patient
+	where meta.profile contains %canonical
+	select
+		Example: '{{pagelink:example-' + id + '}}'
+	order by Example
+</fql>
 
 ### Referenced by
 

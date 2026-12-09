@@ -1,6 +1,9 @@
 ---
 topic: structuredefinition-acme-base-practitioner
 canonical: https://fake-acme.org/fhir/StructureDefinition/ACME-base-practitioner
+parent: http://hl7.org/fhir/StructureDefinition/Practitioner
+resource-status: active
+computable-name: ACMEBasePractitioner
 expand: 2
 buttons: yes
 ---
@@ -9,9 +12,19 @@ buttons: yes
 
   {{page:profile-meta-table}}
   
-  {{page:FQL-get-resource-description}}
+  Base profile for a practitioner in ACME systems: every practitioner has an ACME practitioner identifier.
 
   {{page:resource-view-tree}}
+
+### Examples
+
+<fql>
+	from Practitioner
+	where meta.profile contains %canonical
+	select
+		Example: '{{pagelink:example-' + id + '}}'
+	order by Example
+</fql>
 
 ### Referenced by
 

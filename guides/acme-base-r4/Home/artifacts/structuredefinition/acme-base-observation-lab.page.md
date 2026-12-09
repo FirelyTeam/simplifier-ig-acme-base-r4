@@ -1,6 +1,9 @@
 ---
 topic: structuredefinition-acme-base-observation-lab
 canonical: https://fake-acme.org/fhir/StructureDefinition/ACME-base-observation-lab
+parent: http://hl7.org/fhir/StructureDefinition/Observation
+resource-status: active
+computable-name: ACMEBaseObservationLab
 expand: 2
 buttons: yes
 ---
@@ -9,9 +12,19 @@ buttons: yes
 
   {{page:profile-meta-table}}
   
-  {{page:FQL-get-resource-description}}
+  Base profile for a laboratory result in ACME systems: a laboratory Observation about an ACME patient.
 
   {{page:resource-view-tree}}
+
+### Examples
+
+<fql>
+	from Observation
+	where meta.profile contains %canonical
+	select
+		Example: '{{pagelink:example-' + id + '}}'
+	order by Example
+</fql>
 
 ### Referenced by
 

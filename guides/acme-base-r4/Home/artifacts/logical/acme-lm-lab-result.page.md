@@ -1,6 +1,8 @@
 ---
 topic: logical-acme-lm-lab-result
 canonical: https://fake-acme.org/fhir/StructureDefinition/ACME-lm-lab-result
+resource-status: active
+computable-name: ACMELabResult
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:resource-meta-table}}
 
-  {{page:FQL-get-resource-description}}
+  The information ACME needs to record about a laboratory result.
 
 ### Logical model content
 

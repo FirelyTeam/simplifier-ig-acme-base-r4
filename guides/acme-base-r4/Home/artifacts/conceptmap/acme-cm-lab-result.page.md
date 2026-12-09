@@ -1,6 +1,8 @@
 ---
 topic: conceptmap-acme-cm-lab-result
 canonical: https://fake-acme.org/fhir/ConceptMap/ACME-cm-lab-result
+resource-status: active
+computable-name: ACMECmLabResult
 expand: 2
 ---
 
@@ -8,7 +10,7 @@ expand: 2
 
   {{page:Resource-Meta-Table}}
 
-  {{page:FQL-get-resource-description}}
+  Maps the ACME Laboratory Result logical model to the ACME Base Laboratory Observation profile.
 
 ### Mapping
 
